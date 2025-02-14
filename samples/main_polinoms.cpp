@@ -8,8 +8,8 @@ int main()
 	std::cout << "Enter the polynomial as follows: the coefficient before the monomial and the powers of x, y, and z, separated by a space." << std::endl;
 	std::cout << "You don't need to write * and + and variable names." << std::endl;
 	std::cout << "Example:" << std::endl;
-	std::cout << "4.5 * x^1 * y^3 * z^4 + 5.6 * x^1 * y^2 * z^3 == ";
-	std::cout << "4.5 1 3 4 5.6 1 2 3" << std::endl;
+	std::cout << "4.5 * x^1 * y^3 * z^4 - 5.6 * x^1 * y^2 * z^3 == ";
+	std::cout << "4.5 1 3 4 -5.6 1 2 3" << std::endl;
 	std::cout << "Enter the first polynomial: ";
 	polinom p;
 	try
@@ -63,13 +63,10 @@ int main()
 				double x, y, z;
 				std::cout << "x = ";
 				std::cin >> x;
-				std::cout << std::endl;
 				std::cout << "y = ";
 				std::cin >> y;
-				std::cout << std::endl;
 				std::cout << "z = ";
 				std::cin >> z;
-				std::cout << std::endl;
 				std::cout << p.calc(x, y, z) << std::endl;
 			}
 			else if (num != 5)

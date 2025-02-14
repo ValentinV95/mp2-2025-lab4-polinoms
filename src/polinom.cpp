@@ -89,10 +89,10 @@ polinom::polinom(const polinom& p)
 {
 	head = new listMonomial();
 	listMonomial* thead1 = p.head->next, *thead2 = head;
-	while (thead1->next != nullptr)
+	while (thead1 != nullptr)
 	{
-		thead1 = thead1->next;
 		thead2->next = new listMonomial(Monomial({ thead1->monomial.data.first , thead1->monomial.data.second }));
+		thead1 = thead1->next;
 		thead2 = thead2->next;
 	}
 }
@@ -229,15 +229,16 @@ polinom& polinom::operator=(const polinom& p)
 	listMonomial* thead1 = p.head->next, * thead2 = head;
 	while (thead1 != nullptr)
 	{
-		thead2 = thead2->next;
-		if (thead2 == nullptr)
+		
+		if (thead2->next == nullptr)
 		{
-			thead2 = new listMonomial(thead1->monomial);
+			thead2->next = new listMonomial(thead1->monomial);
 		}
 		else
 		{
-			thead2->monomial = thead1->monomial;
+			thead2->next->monomial = thead1->monomial;
 		}
+		thead2 = thead2->next;
 		thead1 = thead1->next;
 	}
 	if (thead2->next != nullptr)
@@ -320,6 +321,19 @@ std::istream& operator>>(std::istream& s, polinom& p)
 	Vector<double> vals;
 	for (int i = 0; i < str.size(); i++)
 	{
+		bool coef = false;
+		if (str[i] == '-' && i + 1 < str.size())
+		{
+			if (!(str[i + 1] == '.' || (str[i + 1] >= '0' && str[i + 1] <= '9')))
+			{
+				throw std::exception("invalid character");
+			}
+			else
+			{
+				coef = true;
+				i++;
+			}
+		}
 		if (str[i] == '.' || (str[i] >= '0' && str[i] <= '9'))
 		{
 			size_t lenLex = 0;
@@ -337,13 +351,29 @@ std::istream& operator>>(std::istream& s, polinom& p)
 		{
 			throw std::exception("invalid character");
 		}
+		if (coef)
+		{
+			vals[vals.length() - 1] *= -1.0;
+		}
 	}
 	listMonomial* thead1 = p.head;
+	if (vals.length() % 4 != 0)
+	{
+		throw std::exception("monom is not completed");
+	}
 	for (int i = 0; i < vals.length(); i += 4)
 	{
 		if (vals[i + 1] > 9 || vals[i + 2] > 9 || vals[i + 3] > 9)
 		{
 			throw std::logic_error("The degree is too high");//слишком большая степень
+		}
+		if (std::abs(vals[i + 1] - int(vals[i + 1])) > 1e-14 || std::abs(vals[i + 2] - int(vals[i + 2])) > 1e-14 || std::abs(vals[i + 3] - int(vals[i + 3])) > 1e-14)
+		{
+			throw std::exception("the degree can only be an integer");
+		}
+		if (vals[i + 1] < 0 || vals[i + 2] < 0 || vals[i + 3] < 0)
+		{
+			throw std::exception("The degree cannot be negative");
 		}
 		int pow = vals[i + 1] * 100 + vals[i + 2] * 10 + vals[i + 3];
 		if (thead1->next == nullptr)
