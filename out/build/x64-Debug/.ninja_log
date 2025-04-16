@@ -1,0 +1,16 @@
+# ninja log v5
+3	12	0	clean	8c45b54705a541e8
+49	158	7665429628112077	samples/polinoms.exe	8f8fd2e561a7a007
+2	49	7665429627240440	samples/CMakeFiles/polinoms.dir/dummy.cpp.obj	13b72e7ad48736fb
+15	1181	7665425826972402	gtest/CMakeFiles/gtest_lib.dir/gtest-all.cc.obj	9a0745d60da2a246
+20	629	7665425821476912	test/CMakeFiles/polinoms_test_run.dir/test_main.cpp.obj	8d275ee03dec3b75
+23	685	7665425822031956	test/CMakeFiles/polinoms_test_run.dir/test_polinoms.cpp.obj	8f74cf21d4c96d19
+17	644	7665425821640686	test/CMakeFiles/polinoms_test_run.dir/test_list.cpp.obj	20435c07808643e3
+1183	1234	7665425827492037	gtest/gtest_lib.lib	c27fe9cb758eaeb2
+1235	1513	7665425830188704	test/polinoms_test_run.exe	78204562d5d04ad9
+8	807	7665438226400262	test/CMakeFiles/polinoms_test.dir/test_main.cpp.obj	2225363535cb5292
+5	836	7665438226665341	test/CMakeFiles/polinoms_test.dir/test_list.cpp.obj	368822acb35c815e
+10	880	7665438227127814	test/CMakeFiles/polinoms_test.dir/test_polinoms.cpp.obj	12af2f82819f9476
+2	1410	7665438232418285	gtest/CMakeFiles/gtest.dir/gtest-all.cc.obj	e9b0ed2bcb59ad4
+1412	1467	7665438232987085	gtest/gtest.lib	9c2680c243b0edf1
+1467	1741	7665438235611638	test/polinoms_test.exe	c8c94ad3f51a7d66
